@@ -1,12 +1,12 @@
 # 游戏素材复盘工作流
 
-> **版本 v1.1.0（分发就绪版）** · 变更记录见 `CHANGELOG.md` · 使用许可见 `LICENSE`
->
-这套工作流用于素材打标、效果归因、用户分层、大盘对比、复用衰减和素材缺口测算。游戏、平台、标签和报告口径由配置文件提供，迁移项目时不需要改分析脚本。
+![沿投放时间线检查素材版本与复用表现](docs/images/overview.png)
 
-仓库不含真实游戏、平台、业务数据、内部文档 ID 或人员信息。所有示例数据都是合成值；公开分发前仍应按第十一节重新检查配置和输出文件。
+一张素材连续几轮点击率下降，该换图还是调整投放位置？从素材台账出发，比较同一人群、版位和节点的表现，再决定哪些图继续用、哪些需要改、还缺多少新素材。
 
-> **场景模板**：仓库内的游戏、平台、渠道、对标对象与指标均为可配置占位符或合成演示值。先在 `config.example.json` 的副本中填写 `{{GAME_NAME}}`、`{{PLATFORM_NAME}}` 等字段，再接入获准的数据源；示例不代表任何真实项目。
+**试着这样问**　“这批旧图最近表现变差。请先查流量分配，再看复用次数，最后按下期档期列出需要补做的画幅和创意。”
+
+[试跑示例](examples/README.md)使用合成数据。真实项目需配置游戏、渠道和标签体系。只有平台汇总数据时，分析止于大盘对比。
 
 ## 报告预览
 
@@ -133,12 +133,14 @@ python skills/ad-material-review/scripts/analyze.py \
 能打印出各维度 CTR 表就说明配置和脚本都正常。完整三条命令见 `examples/README.md`。
 
 ### 方式 C：装成 Skill 给 Agent 用
-把 `skills/` 下的三个目录整目录拷到你的 Agent 的 skills 目录（如 `{{SKILL_ROOT}}/` 或 `{{SKILL_ROOT}}/`），
+把 `skills/` 下的三个目录整目录拷到你的 Agent 的 skills 目录（如 `{{SKILL_ROOT}}/`），
 然后按 `分享包文档/安装与前置条件.md` 配好依赖即可。详见下一节。
 
 ---
 
 ## 五、安装与前置条件（摘要）
+
+两套素材工具都含有 `ad-material-review`、`channel-resource-table` 和 `retrospective`。若另一套已安装，请分项目使用，避免同名目录互相覆盖。
 
 > 完整版见 `分享包文档/安装与前置条件.md`。
 
@@ -235,7 +237,7 @@ A：`说明文档.md` 面向使用者，包含业务说明和图示；`SKILL.md`
 | # | 自检项 | 结果 |
 |---|---|---|
 | 1 | 脱敏扫描：真实游戏名 / 平台名 / 人名 / 内部文档 ID / 内网域名 / 真实业务数字 / 本地路径 | 0 命中 |
-| 2 | 技能可安装：3 个 `SKILL.md` 的 frontmatter 均含 `name` / `description` / `agent_created` | 规范 |
+| 2 | 技能可安装：3 个 `SKILL.md` 的 frontmatter 均含 `name` / `description` / `metadata.agent_created` | 规范 |
 | 3 | 零第三方依赖：全部脚本仅用 Python 标准库 + 包内模块 | 无需 `pip install` |
 | 4 | 脚本语法：全部 `.py` 通过 `py_compile` | 通过 |
 | 5 | 数据可解析：全部 JSON 通过解析，HTML 报告模板占位符完整 | 通过 |
@@ -276,3 +278,7 @@ A：`说明文档.md` 面向使用者，包含业务说明和图示；`SKILL.md`
 ---
 
 *本包为通用工作流模板，占位符与示例数据替换后方可用于真实项目。*
+
+## 相关工具
+
+[文案与视觉偏好](https://github.com/Destiny-cyy/game-copy-visual-preference) · [渠道发行工作表](https://github.com/Destiny-cyy/channel-release-dimensions) · [运营工作复盘](https://github.com/Destiny-cyy/game-ops-retrospective)
